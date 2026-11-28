@@ -64,8 +64,9 @@ Skrash's runtime is developed with Scratch 3.0 compatibility as its primary goal
 
 - [Scratch VM source code and behavioral tests](https://github.com/scratchfoundation/scratch-editor/tree/develop/packages/scratch-vm): The official Scratch VM implementation and its test suite.
 - [Scratch Specification](https://scratchspec.github.io/full/): An independent reference documenting Scratch 3.0's behavior and semantics.
+- [Scratch Everywhere!](https://github.com/ScratchEverywhere/ScratchEverywhere): An existing alternative Scratch runtime implemented in C++, primarily targeting gaming consoles and handheld platforms. It serves as a related implementation and architectural point of comparison.
 
-These references help guide implementation decisions and validate behavioral compatibility with Scratch.
+The Scratch VM and Scratch Specification guide implementation decisions and behavioral compatibility. Scratch Everywhere! is included as a related runtime for architectural context.
 
 ## Python API
 
