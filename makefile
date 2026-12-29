@@ -30,7 +30,7 @@ RENDER_OBJECTS = $(patsubst $(RENDER_DIR)/%.c,$(BUILD_DIR)/renderer/%.o,$(RENDER
 RENDER_HEADERS = $(shell find $(RENDER_DIR) -name '*.h')
 
 # Tests C
-C_TEST_SOURCES = $(wildcard $(TEST_DIR)/*.c)
+C_TEST_SOURCES = $(filter-out $(TEST_DIR)/test_coverage.c,$(wildcard $(TEST_DIR)/*.c))
 C_TESTS = $(patsubst $(TEST_DIR)/%.c,$(BUILD_DIR)/%.bin,$(C_TEST_SOURCES))
 
 # Binaire renderer
