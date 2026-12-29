@@ -120,24 +120,14 @@ int sb3_thread_step(SB3Thread *thread) {
         return 0;
 
     if (thread->waiting_for_broadcast) {
-        int all_done = 1;
-        for (size_t i = thread->broadcast_start_count; i < thread->runtime->thread_count; ++i) {
-            if (thread->runtime->threads[i].running) {
-                all_done = 0;
-                break;
-            }
+        for (size_t i = thread->broadcast_start_count; i < thread->broadcast_end_count; ++i) {
+            if (thread->runtime->threads[i].running)
+                return 1;
         }
-        if (all_done) {
-            thread->waiting_for_broadcast = 0;
-            // On avance au bloc suivant
-            if (thread->current_block->next) {
-                thread->current_block = sb3_target_find_block(thread->target, thread->current_block->next);
-            } else {
-                sb3_thread_finish_body(thread, NULL);
-            }
-        }
-
-        return 1;
+        thread->waiting_for_broadcast = 0;
+        const char *next = thread->current_block->next;
+        sb3_thread_finish_body(thread, sb3_target_find_block(thread->target, next));
+        return thread->running;
     }
 
     if (thread->is_waiting) {
@@ -217,7 +207,7 @@ int sb3_thread_step(SB3Thread *thread) {
         return 0;
     }
 
-    if (thread->is_waiting)
+    if (thread->is_waiting || thread->waiting_for_broadcast)
         return 1;
 
     const SB3Block *next = NULL;

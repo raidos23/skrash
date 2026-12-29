@@ -291,13 +291,16 @@ void sb3_runtime_trigger_clicks(SB3Runtime *runtime, int x, int y, SB3Target *cl
 }
 
 void sb3_runtime_broadcast_and_wait(SB3Runtime *runtime, SB3Thread *calling_thread, const char *message) {
-    // 1. On lance les threads
+    if (!runtime || !calling_thread || !message) return;
+
+    // Les chapeaux sont ajoutes a la suite, avant toute execution des destinataires.
     size_t start_count = runtime->thread_count;
     sb3_runtime_broadcast(runtime, message);
+    if (start_count == runtime->thread_count) return;
 
-    // 2. On dit au thread appelant d'attendre
-    calling_thread->waiting_for_broadcast = 1;
     calling_thread->broadcast_start_count = start_count;
+    calling_thread->broadcast_end_count = runtime->thread_count;
+    calling_thread->waiting_for_broadcast = 1;
 }
 
 void sb3_runtime_create_clone(SB3Runtime *runtime, SB3Target *original) {

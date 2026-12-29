@@ -28,8 +28,8 @@ typedef struct SB3Thread {
     int is_waiting;
     double wait_until;
     int waiting_for_broadcast;
-    int broadcast_threads_started;
-    size_t broadcast_start_count; // Pour savoir combien de threads ont ete crees
+    size_t broadcast_start_count;
+    size_t broadcast_end_count; // Borne exclusive des destinataires de cet envoi
 } SB3Thread;
 
 int sb3_thread_step(SB3Thread *thread);
