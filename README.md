@@ -66,7 +66,7 @@ wait for another broadcast. Unrelated scripts do not delay the sender.
 
 ## Runtime Design References
 
-Skrash's runtime is developed with Scratch 3.0 compatibility as its primary goal. Its behavior and implementation decisions are guided by:
+The primary goal of Skrash's runtime is to expose its capabilities through a Python API while maintaining compatibility with Scratch 3.0. Its behavior and implementation decisions are guided by:
 
 - [Scratch VM source code and behavioral tests](https://github.com/scratchfoundation/scratch-editor/tree/develop/packages/scratch-vm): The official Scratch VM implementation and its test suite.
 - [Scratch Specification](https://scratchspec.github.io/full/): An independent reference documenting Scratch 3.0's behavior and semantics.
