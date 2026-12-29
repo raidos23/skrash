@@ -30,8 +30,9 @@ RENDER_OBJECTS = $(patsubst $(RENDER_DIR)/%.c,$(BUILD_DIR)/renderer/%.o,$(RENDER
 RENDER_HEADERS = $(shell find $(RENDER_DIR) -name '*.h')
 
 # Tests C
-C_TEST_SOURCES = $(filter-out $(TEST_DIR)/test_coverage.c,$(wildcard $(TEST_DIR)/*.c))
+C_TEST_SOURCES = $(wildcard $(TEST_DIR)/*.c)
 C_TESTS = $(patsubst $(TEST_DIR)/%.c,$(BUILD_DIR)/%.bin,$(C_TEST_SOURCES))
+C_TEST_RUNS = $(filter-out $(BUILD_DIR)/test_coverage.bin,$(C_TESTS))
 
 # Binaire renderer
 PLAY_TARGET = $(BUILD_DIR)/skrash-play
@@ -67,7 +68,7 @@ $(BUILD_DIR)/%.bin: $(TEST_DIR)/%.c $(OBJECTS) $(HEADERS)
 	$(CC) -std=c17 -Wall -Wextra -I$(SRC_DIR) $(TEST_DIR)/$*.c $(OBJECTS) $(LIBS) -o $@
 
 ctest: $(C_TESTS)
-	@for test in $(C_TESTS); do \
+	@for test in $(C_TEST_RUNS); do \
 		echo "=== $$test ==="; \
 		./$$test || exit 1; \
 	done
