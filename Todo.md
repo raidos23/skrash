@@ -88,7 +88,7 @@ Status legend:
 - [~] when `(loudness, timer)` > `n` (`event_whengreaterthan`) — timer only (loudness unsupported)
 - [x] when I receive `message` (`event_whenbroadcastreceived`)
 - [x] broadcast `message` (`event_broadcast`)
-- [~] broadcast `message` and wait (`event_broadcastandwait`) — fired but does not block correctly
+- [x] broadcast `message` and wait (`event_broadcastandwait`)
 
 ---
 
